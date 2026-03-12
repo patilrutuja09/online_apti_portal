@@ -1,0 +1,21 @@
+<form method="POST">
+  {% for q in questions %}
+    {% set question_index = loop.index0 %} <div class="question" style="margin-bottom: 30px; padding: 10px; border-bottom: 1px solid #ccc;">
+      <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+      
+      <div class="options">
+        {% for opt in q.options %}
+          {% set option_index = loop.index %} <label style="display: block; cursor: pointer; margin: 5px 0;">
+            <input type="radio" 
+                   name="q{{ question_index }}" 
+                   id="q{{ question_index }}_opt{{ option_index }}"
+                   value="{{ opt }}" 
+                   required>
+            {{ opt }}
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <button type="submit" style="padding: 10px 20px; cursor: pointer;">Submit Quiz</button>
+</form>

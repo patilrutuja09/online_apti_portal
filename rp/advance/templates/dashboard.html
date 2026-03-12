@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box">
+        <h2>Welcome, {{ name }}!</h2>
+        <div style="margin: 20px 0;">
+            <a href="/quiz" class="btn">🚀 Start New Test</a>
+            <a href="/leaderboard" class="btn" style="background:#6c757d">🏆 Rankings</a>
+            <a href="/logout" style="margin-left:15px; color:var(--danger)">Logout</a>
+        </div>
+        
+        <h3>Your History</h3>
+        <table>
+            <tr><th>Date</th><th>Score</th></tr>
+            {% for r in results %}
+            <tr><td>{{ r['date'] }}</td><td>{{ r['score'] }} / 10</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

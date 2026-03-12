@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam - {{ session['name'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="timer-bar">Time Remaining: <span id="time">10:00</span></div>
+    <div class="box">
+        <form id="quizForm" method="post" action="/submit">
+            {% for q in questions %}
+            <div class="question-card">
+                <p><strong>{{ loop.index }}. {{ q['question'] }}</strong></p>
+                <label class="option-label"><input type="radio" name="{{ q['id'] }}" value="{{ q['option1'] }}" required> {{ q['option1'] }}</label>
+                <label class="option-label"><input type="radio" name="{{ q['id'] }}" value="{{ q['option2'] }}"> {{ q['option2'] }}</label>
+                <label class="option-label"><input type="radio" name="{{ q['id'] }}" value="{{ q['option3'] }}"> {{ q['option3'] }}</label>
+                <label class="option-label"><input type="radio" name="{{ q['id'] }}" value="{{ q['option4'] }}"> {{ q['option4'] }}</label>
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn" style="width: 100%;">Finalize & Submit</button>
+        </form>
+    </div>
+    <script>
+        let timeLeft = 600;
+        const timer = setInterval(() => {
+            if(timeLeft <= 0) {
+                clearInterval(timer);
+                document.getElementById('quizForm').submit();
+            }
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('time').innerText = `${m}:${s < 10 ? '0' + s : s}`;
+            timeLeft--;
+        }, 1000);
+    </script>
+</body>
+</html>

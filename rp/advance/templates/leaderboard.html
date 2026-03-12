@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .rank-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #edf2f4;
+        }
+        .top-3 { border-left: 5px solid #ffca3a; background: #fffdf0; }
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🏆 Global Rankings</h2>
+        <p>Top performers based on their best attempts.</p>
+        <hr style="border: 1px solid #edf2f4; margin: 20px 0;">
+        
+        {% for player in players %}
+        <div class="rank-row {% if loop.index <= 3 %}top-3{% endif %}">
+            <div>
+                <span style="font-weight: bold; margin-right: 10px;">#{{ loop.index }}</span>
+                <span>{{ player['name'] }}</span>
+            </div>
+            <div>
+                <span class="score-badge">{{ player['top'] }} / 10</span>
+                <div style="font-size: 10px; color: #888; margin-top: 4px;">{{ player['date'] }}</div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div style="margin-top: 30px;">
+            <a href="/dashboard" class="btn" style="background: #6c757d;">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

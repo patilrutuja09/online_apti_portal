@@ -1,0 +1,8 @@
+<h2>Welcome, {{ name }}</h2>
+<a href="/quiz">Start Quiz</a> | <a href="/logout">Logout</a>
+<h3>Your History:</h3>
+<ul>
+    {% for score, date in results %}
+    <li>Date: {{ date }} - Score: {{ score }}/3</li>
+    {% endfor %}
+</ul>

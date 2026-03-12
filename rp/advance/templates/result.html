@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .cert { border: 8px double var(--primary); padding: 30px; background: #fff; margin-top: 20px; }
+        @media print { .btn, h2, p:first-of-type { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Result: {{ score }} / 10</h2>
+        {% if status == "Pass" %}
+            <div class="cert">
+                <h1 style="font-family: serif;">CERTIFICATE</h1>
+                <p>Awarded to</p>
+                <h2 style="text-decoration: underline;">{{ name }}</h2>
+                <p>For successfully clearing the Aptitude Test</p>
+                <p>Grade: {{ percentage }}%</p>
+                <p><small>Date: {{ date }}</small></p>
+            </div>
+            <button onclick="window.print()" class="btn" style="background:var(--success); margin-top:20px;">Download PDF</button>
+        {% else %}
+            <h3 style="color:var(--danger)">Status: Failed</h3>
+            <p>Don't give up! Review your basics and try again.</p>
+        {% endif %}
+        <br><br><a href="/dashboard">Return to Dashboard</a>
+    </div>
+</body>
+</html>

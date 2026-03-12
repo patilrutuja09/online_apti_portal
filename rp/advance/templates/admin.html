@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box" style="max-width: 800px;">
+        <h2>Admin Panel - Manage Quiz</h2>
+        <form method="post" style="text-align: left;">
+            <input type="text" name="question" placeholder="Question Text" required>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="text" name="op1" placeholder="Option 1" required>
+                <input type="text" name="op2" placeholder="Option 2" required>
+                <input type="text" name="op3" placeholder="Option 3" required>
+                <input type="text" name="op4" placeholder="Option 4" required>
+            </div>
+            <input type="text" name="correct" placeholder="Exact Correct Option" required>
+            <button type="submit" class="btn" style="background:var(--success)">Add Question</button>
+        </form>
+        <hr>
+        <h3>Question Bank</h3>
+        <div style="max-height: 300px; overflow-y: auto; text-align: left;">
+            {% for q in questions %}
+            <p>• {{ q['question'] }} (Ans: {{ q['correct'] }})</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
